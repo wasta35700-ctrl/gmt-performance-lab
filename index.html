@@ -373,6 +373,33 @@ const ENGINES = {
     s1:{ch:210,nm:460,ch_r:[205,220],nm_r:[450,470]},groups:2,
     manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"Automatique 8 rapports",limit:null},
     note:"Couple d'origine : 410 Nm selon le constructeur (les préparateurs partent de 400 Nm)."},
+  tsi280:{label:"2.0 TSI 280 ch",type:"Essence turbo",fuel:"essence",code:"EA888 gen. 3",origin:{ch:280,nm:350},
+    s1:{ch:355,nm:460,ch_r:[350,365],nm_r:[460,470]},groups:2,
+    manual:{name:"Manuelle (non proposée sur cette version)",limit:null},auto:{name:"DSG 7 rapports",limit:null}},
+  scr280:{label:"2.0 TSI 280 ch (R)",type:"Essence turbo",fuel:"essence",code:"EA888",origin:{ch:280,nm:350},
+    s1:{ch:315,nm:440,ch_r:[310,320],nm_r:[440,450]},groups:2,
+    manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"DSG 6 rapports (DQ250)",limit:[350,400]}},
+  scr180:{label:"2.0 TSI 180 ch",type:"Essence turbo",fuel:"essence",code:"EA888",origin:{ch:180,nm:280},
+    s1:{ch:265,nm:430,ch_r:[260,275],nm_r:[420,450]},groups:2,
+    manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"DSG 6 rapports (DQ250)",limit:[350,400]},
+    note:"Ce moteur est une version bridée du 2.0 TSI 220 : c'est ce qui explique un gain aussi élevé."},
+  tsi180t:{label:"1.8 TSI 180 ch",type:"Essence turbo",fuel:"essence",code:"EA888 1.8",origin:{ch:180,nm:250},
+    s1:{ch:230,nm:350,ch_r:[220,240],nm_r:[320,380]},groups:2,
+    manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"DSG 7 rapports (DQ200)",limit:250},
+    note:"Les sources s'écartent sur le couple (de 320 à 380 Nm) : notre valeur reste au milieu."},
+  tdi115t:{label:"2.0 TDI 115 ch",type:"Diesel turbo",fuel:"diesel",code:"EA288",origin:{ch:115,nm:320},
+    s1:{ch:190,nm:420,ch_r:[190,195],nm_r:[420,430]},groups:2,
+    manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"Automatique (non proposée sur cette version)",limit:null},
+    note:"Ce moteur est une version bridée du 2.0 TDI 150 : c'est ce qui explique un gain aussi élevé."},
+  taigo110:{label:"1.0 TSI 110 ch",type:"Essence turbo",fuel:"essence",code:"EA211 evo 3 cyl.",origin:{ch:110,nm:200},
+    s1:{ch:135,nm:240,ch_r:[135,140],nm_r:[240,240]},groups:2,
+    manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"DSG 7 rapports (DQ200)",limit:250}},
+  tdi120p:{label:"1.6 TDI 120 ch",type:"Diesel turbo",fuel:"diesel",code:"EA288 1.6",origin:{ch:120,nm:250},
+    s1:{ch:145,nm:320,ch_r:[145,150],nm_r:[310,330]},groups:2,
+    manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"DSG 7 rapports (DQ200)",limit:250}},
+  tsi190n:{label:"2.0 TSI 190 ch",type:"Essence turbo",fuel:"essence",code:"EA888 gen. 3",origin:{ch:190,nm:320},
+    s1:{ch:240,nm:420,ch_r:[240,245],nm_r:[420,430]},groups:2,
+    manual:{name:"Manuelle (non proposée sur cette version)",limit:null},auto:{name:"DSG 7 rapports",limit:null}},
   b47:{label:"320d 190 ch",type:"Diesel turbo",fuel:"diesel",code:"B47D20",origin:{ch:190,nm:400},
     s1:{ch:225,nm:440,ch_r:[220,230],nm_r:[440,460]},groups:3,
     manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"Automatique 8 rapports (ZF 8HP)",limit:450}},
@@ -393,6 +420,13 @@ const ENGINES = {
     manual:{name:"Manuelle 6 rapports",limit:null},auto:{name:"Automatique 6 rapports",limit:420}}
 };
 
+/* Même moteur et mêmes valeurs validées, avec un autre nom ou une autre boîte selon le véhicule. */
+function alias(id, base, over){ ENGINES[id] = {...ENGINES[base], ...over, alias:base}; }
+alias("tdi150t", "tdi150b", {auto:{name:"DSG 6 rapports (DQ250)",limit:[350,400]}, note:undefined});
+alias("tdi190t", "tdi190", {auto:{name:"DSG 6 rapports (DQ250)",limit:[350,400]}});
+alias("tdi184", "gtd184", {label:"2.0 TDI 184 ch"});
+alias("tsi220", "gti220", {label:"2.0 TSI 220 ch"});
+
 const VEHICLES = [
   {brand:"Volkswagen",model:"Polo 5",engines:[["tsi90p",2014,2017],["tdi90p",2014,2017],["tdi90",2009,2014],["tsi105",2009,2014],["tdi105p",2009,2014],["tdi105p4",2014,2017],["tsi150a",2014,2017],["gti180",2010,2014],["gti192",2015,2017]]},
   {brand:"Volkswagen",model:"Polo 6",engines:[["tsi95",2017,2020],["tsi115",2017,2021],["gti200",2018,2021],["tdi95",2017,2021]]},
@@ -400,15 +434,22 @@ const VEHICLES = [
   {brand:"Volkswagen",model:"up! GTI",engines:[["upgti",2018,2020]]},
   {brand:"Volkswagen",model:"Golf 7",engines:[["tdi150",2013,2016],["tdi150b",2017,2019],["tdi110",2013,2016],["gtd184",2013,2019],["tsi110",2015,2019],["tsi125",2014,2017],["tsi150",2017,2019],["gti230",2013,2017],["r300",2014,2016],["gti220",2013,2017],["gti245p",2017,2019],["r310",2017,2019],["tdi115",2017,2019],["tsi130",2017,2019],["tdi90g",2013,2016],["tdi105",2013,2014],["tsi105g",2013,2014],["tsi150a",2013,2017],["cs265",2016,2017],["tcr290",2019,2020]]},
   {brand:"Volkswagen",model:"Golf 8",engines:[["tdi150e",2020,2023],["tdi115e",2020,2023],["gtd200",2020,2023],["tsi130",2020,2023],["gti245",2020,2023],["r320",2021,2023],["r333",2022,2023]]},
-  {brand:"Volkswagen",model:"Passat B8",engines:[["tdi150b",2015,2019],["tdi190",2015,2019],["bitdi240",2015,2019],["tsi150a",2015,2019],["tsi220t",2015,2019]]},
+  {brand:"Volkswagen",model:"Passat B8",engines:[["tdi150b",2015,2019],["tdi190",2015,2019],["bitdi240",2015,2019],["tsi150a",2015,2019],["tsi220t",2015,2019],["tsi125",2015,2019],["tsi180t",2015,2018],["tdi120p",2015,2019],["tsi280",2015,2019]]},
   {brand:"Volkswagen",model:"T-Roc",engines:[["tsi115",2017,2021],["tsi150",2017,2021],["tdi150b",2018,2021],["tdi115",2017,2020],["tdi190",2018,2021]]},
-  {brand:"Volkswagen",model:"Tiguan 2",engines:[["tsi150",2018,2020],["tdi150b",2016,2020],["tdi190",2016,2020],["bitdi240",2016,2020],["tsi150a",2016,2018],["tsi180",2016,2020],["tsi220t",2016,2020]]},
+  {brand:"Volkswagen",model:"Tiguan 2",engines:[["tsi150",2018,2020],["tdi150b",2016,2020],["tdi190",2016,2020],["bitdi240",2016,2020],["tsi150a",2016,2018],["tsi180",2016,2020],["tsi220t",2016,2020],["tsi125",2016,2018],["tsi130",2018,2020],["tdi115t",2016,2020],["tsi190n",2018,2020]]},
   {brand:"Volkswagen",model:"Touareg 2",engines:[["tou245",2010,2018],["tou204",2014,2018]]},
   {brand:"Volkswagen",model:"Touareg 3",engines:[["tou286",2018,2023]]},
   {brand:"Volkswagen",model:"Caddy 4",engines:[["caddy102",2015,2020],["caddy150",2015,2020]]},
   {brand:"Volkswagen",model:"Transporter T6",engines:[["t6150",2015,2019],["t6102",2015,2019],["t6114",2015,2019],["t6140",2015,2019],["t6204",2015,2019]]},
   {brand:"Volkswagen",model:"Crafter 2",engines:[["cr140",2017,2023],["cr177",2017,2023]]},
   {brand:"Volkswagen",model:"Amarok",engines:[["v6224",2016,2020],["am204",2016,2020],["am258",2018,2020],["am163",2011,2016]]},
+  {brand:"Volkswagen",model:"Golf Sportsvan",engines:[["tsi125",2014,2017],["tsi150a",2014,2017],["tsi130",2018,2020],["tsi150",2018,2020],["tdi110",2014,2017],["tdi115",2017,2020],["tdi150t",2014,2020]]},
+  {brand:"Volkswagen",model:"Touran 3",engines:[["tsi150a",2015,2018],["tsi150",2018,2020],["tsi180t",2015,2018],["tdi110",2015,2017],["tdi115",2017,2020],["tdi115t",2015,2020],["tdi150t",2015,2020],["tdi190t",2015,2020]]},
+  {brand:"Volkswagen",model:"Sharan 2",engines:[["tsi150a",2016,2020],["tdi115t",2016,2020],["tdi150t",2016,2020],["tdi184",2016,2020]]},
+  {brand:"Volkswagen",model:"Arteon",engines:[["tsi150",2017,2020],["tsi190n",2017,2020],["tsi280",2017,2020],["tdi150b",2017,2020],["tdi190",2017,2020],["bitdi240",2017,2020]]},
+  {brand:"Volkswagen",model:"Scirocco",engines:[["tsi125",2014,2017],["scr180",2014,2017],["tsi220",2014,2017],["scr280",2014,2017],["tdi150t",2014,2017],["tdi184",2014,2017]]},
+  {brand:"Volkswagen",model:"Beetle",engines:[["tsi105g",2016,2017],["tsi150a",2016,2019],["tsi220",2016,2019],["tdi150t",2016,2019]]},
+  {brand:"Volkswagen",model:"Taigo",engines:[["tsi95",2021,2023],["taigo110",2021,2023],["tsi150",2021,2023]]},
   {brand:"Audi",model:"A3 (8V)",engines:[["tdi110",2013,2016]]},
   {brand:"Seat",model:"Leon 3",engines:[["tdi110",2013,2016]]},
   {brand:"Skoda",model:"Octavia 3",engines:[["tdi150",2013,2016]]},
@@ -418,7 +459,7 @@ const VEHICLES = [
   {brand:"Toyota",model:"Hilux",engines:[["gd150",2016,2020]]}
 ];
 
-document.getElementById("n-eng").textContent = Object.keys(ENGINES).length;
+document.getElementById("n-eng").textContent = Object.values(ENGINES).filter(e => !e.alias).length;
 
 /* ============ Moteur de simulation : pur et déterministe ============ */
 function boxStatus(limit, nm){
